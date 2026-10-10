@@ -1,0 +1,41 @@
+filters:
+  and:
+    - type == "sales.account"
+formulas:
+  titled: file.asLink(title)
+  phase: if(stage == "new", "1 new", if(stage == "in-contact", "2 in contact", if(stage == "qualified", "3 qualified", if(stage == "deal-open", "4 deal open", if(stage == "won", "5 won", if(stage == "bad-timing", "6 bad timing", if(stage == "no-response", "7 no response", if(stage == "not-a-fit", "8 not a fit", if(stage == "lost", "9 lost", "— off-list stage")))))))))
+properties:
+  formula.titled:
+    displayName: Account
+  formula.phase:
+    displayName: Stage
+views:
+  - type: table
+    name: Pipeline
+    groupBy:
+      property: formula.phase
+      direction: ASC
+    order:
+      - formula.titled
+      - owner
+      - country
+      - warm
+      - next_step
+      - next_date
+      - revisit
+    sort:
+      - property: next_date
+        direction: ASC
+    columnSize:
+      formula.titled: 160
+      next_step: 360
+  - type: table
+    name: By owner
+    groupBy:
+      property: owner
+      direction: ASC
+    order:
+      - formula.titled
+      - formula.phase
+      - next_step
+      - next_date

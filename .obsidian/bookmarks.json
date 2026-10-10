@@ -1,0 +1,221 @@
+{
+  "items": [
+    {
+      "type": "group",
+      "ctime": 1767225600000,
+      "title": "Work",
+      "items": [
+        {
+          "type": "file",
+          "ctime": 1767225600001,
+          "path": "work/features.base",
+          "title": "Features"
+        },
+        {
+          "type": "file",
+          "ctime": 1767225600002,
+          "path": "work/tasks-by-feature.base",
+          "title": "Tasks by feature"
+        },
+        {
+          "type": "file",
+          "ctime": 1767225600003,
+          "path": "work/tickets.base",
+          "title": "Tickets (flow)"
+        },
+        {
+          "type": "file",
+          "ctime": 1767225600004,
+          "path": "work/in-progress.base",
+          "title": "In progress"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "ctime": 1767225600005,
+      "title": "Areas",
+      "items": [
+        {
+          "type": "file",
+          "ctime": 1767225600006,
+          "path": "work/product-engineering.md",
+          "title": "Product & Engineering"
+        },
+        {
+          "type": "file",
+          "ctime": 1767225600007,
+          "path": "work/customer-success.md",
+          "title": "Customer Success"
+        },
+        {
+          "type": "file",
+          "ctime": 1767225600008,
+          "path": "work/sales-marketing.md",
+          "title": "Sales & Marketing"
+        },
+        {
+          "type": "file",
+          "ctime": 1767225600009,
+          "path": "work/company-ops.md",
+          "title": "Company Ops"
+        },
+        {
+          "type": "file",
+          "ctime": 1767225600010,
+          "path": "work/strategy.md",
+          "title": "Strategy"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "ctime": 1767225600011,
+      "title": "People",
+      "items": [
+        {
+          "type": "file",
+          "ctime": 1767225600012,
+          "path": "subjects/Jane Doe.md",
+          "title": "Jane Doe"
+        },
+        {
+          "type": "file",
+          "ctime": 1767225600013,
+          "path": "subjects/John Smith.md",
+          "title": "John Smith"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "ctime": 1767225600014,
+      "title": "Sales",
+      "items": [
+        {
+          "type": "file",
+          "ctime": 1767225600015,
+          "path": "documents/sales.md",
+          "title": "Sales"
+        },
+        {
+          "type": "file",
+          "ctime": 1767225600016,
+          "path": "sales/sales-today.base",
+          "title": "Today (outreach queue)"
+        },
+        {
+          "type": "file",
+          "ctime": 1767225600017,
+          "path": "sales/sales-pipeline.base",
+          "title": "Pipeline"
+        },
+        {
+          "type": "file",
+          "ctime": 1767225600018,
+          "path": "sales/sales-contacts.base",
+          "title": "Contacts"
+        },
+        {
+          "type": "file",
+          "ctime": 1767225600019,
+          "path": "documents/outbound-sequence.md",
+          "title": "Outbound sequence"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "ctime": 1767225600020,
+      "title": "Documents",
+      "items": [
+        {
+          "type": "file",
+          "ctime": 1767225600021,
+          "path": "documents/docs-to-read.base",
+          "title": "Docs to read"
+        },
+        {
+          "type": "file",
+          "ctime": 1767225600022,
+          "path": "documents/hubs.base",
+          "title": "Hubs"
+        },
+        {
+          "type": "file",
+          "ctime": 1767225600023,
+          "path": "documents/specs.base",
+          "title": "Specs"
+        },
+        {
+          "type": "file",
+          "ctime": 1767225600024,
+          "path": "documents/sops.base",
+          "title": "SOPs"
+        },
+        {
+          "type": "file",
+          "ctime": 1767225600025,
+          "path": "documents/notes.base",
+          "title": "Notes"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "ctime": 1767225600026,
+      "title": "Partners",
+      "items": [
+        {
+          "type": "file",
+          "ctime": 1767225600027,
+          "path": "subjects/subjects.base",
+          "title": "People & Partners"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "ctime": 1767225600028,
+      "title": "Brain",
+      "items": [
+        {
+          "type": "file",
+          "ctime": 1767225600029,
+          "path": "README.md",
+          "title": "Front door"
+        },
+        {
+          "type": "file",
+          "ctime": 1767225600030,
+          "path": "CLAUDE.md",
+          "title": "Rules"
+        },
+        {
+          "type": "file",
+          "ctime": 1767225600031,
+          "path": "system/types.md",
+          "title": "What we have — the types"
+        },
+        {
+          "type": "file",
+          "ctime": 1767225600032,
+          "path": "system/tags.md",
+          "title": "Tag registry"
+        },
+        {
+          "type": "file",
+          "ctime": 1767225600033,
+          "path": "system/work-item-rules.md",
+          "title": "Work-item rules"
+        },
+        {
+          "type": "file",
+          "ctime": 1767225600034,
+          "path": "system/sales-rules.md",
+          "title": "Sales rules"
+        }
+      ]
+    }
+  ]
+}

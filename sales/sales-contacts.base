@@ -1,0 +1,59 @@
+filters:
+  and:
+    - type == "sales.contact"
+formulas:
+  titled: file.asLink(title)
+properties:
+  formula.titled:
+    displayName: Contact
+views:
+  - type: table
+    name: By account
+    groupBy:
+      property: account
+      direction: ASC
+    order:
+      - formula.titled
+      - role
+      - rank
+      - persona
+      - state
+      - missing
+      - next_date
+    sort:
+      - property: rank
+        direction: ASC
+    columnSize:
+      formula.titled: 220
+  - type: table
+    name: Needs data
+    filters:
+      and:
+        - state == "needs-data"
+    order:
+      - formula.titled
+      - account
+      - rank
+      - missing
+      - source
+  - type: table
+    name: Backups
+    filters:
+      and:
+        - state == "backup"
+    order:
+      - formula.titled
+      - account
+      - role
+      - persona
+  - type: table
+    name: Do not contact
+    filters:
+      and:
+        - or:
+            - state == "do-not-contact"
+            - state == "bad-data"
+    order:
+      - formula.titled
+      - account
+      - state

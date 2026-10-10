@@ -1,0 +1,51 @@
+filters:
+  and:
+    - file.inFolder("work")
+    - type == "work-item.ticket"
+    - status != "done"
+    - status != "abandoned"
+formulas:
+  titled: file.asLink(title)
+  area_name: if(area, area.asFile().properties.title, "— no area")
+  state: if(status == "blocked", "⛔ blocked", status)
+  prio: if(priority == 1, "🔴 P1", if(priority == 2, "🟡 P2", if(priority == 3, "🟢 P3", "")))
+  status_rank: if(status == "doing", 0, if(status == "blocked", 1, 2))
+properties:
+  formula.titled:
+    displayName: Ticket
+  formula.area_name:
+    displayName: Area
+  status:
+    displayName: Status
+  priority:
+    displayName: Prio
+  assignee:
+    displayName: Owner
+  created:
+    displayName: Arrived
+views:
+  - type: table
+    name: Flow — open tickets
+    groupBy:
+      property: formula.area_name
+      direction: ASC
+    order:
+      - formula.titled
+      - priority
+      - status
+      - assignee
+      - tags
+      - created
+    sort:
+      - property: assignee
+        direction: ASC
+      - property: priority
+        direction: ASC
+      - property: status
+        direction: DESC
+      - property: formula.status_rank
+        direction: ASC
+      - property: created
+        direction: DESC
+    columnSize:
+      formula.titled: 632

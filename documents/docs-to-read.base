@@ -1,0 +1,37 @@
+filters:
+  and:
+    - file.inFolder("documents")
+    - file.ext == "md"
+formulas:
+  titled: file.asLink(title)
+  state: if(external_doc, if(external_doc_mode == "locked", "Final", "In review"), "")
+properties:
+  formula.titled:
+    displayName: Title
+  formula.state:
+    displayName: State
+  external_doc:
+    displayName: Google Doc
+  tags:
+    displayName: Topic
+  file.mtime:
+    displayName: Updated
+views:
+  - type: table
+    name: Docs to read
+    filters:
+      and:
+        - formula.state != ""
+    order:
+      - formula.titled
+      - formula.state
+      - external_doc
+      - tags
+      - file.mtime
+    sort:
+      - property: formula.state
+        direction: DESC
+      - property: file.mtime
+        direction: DESC
+    columnSize:
+      formula.titled: 360

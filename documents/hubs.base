@@ -1,0 +1,36 @@
+filters:
+  and:
+    - type == "document.hub"
+formulas:
+  titled: file.asLink(title)
+properties:
+  formula.titled:
+    displayName: Title
+  file.mtime:
+    displayName: Updated
+  file.backlinks:
+    displayName: Linked from
+views:
+  - type: table
+    name: All
+    order:
+      - formula.titled
+      - file.ctime
+      - file.mtime
+      - file.backlinks
+      - created_by
+    sort:
+      - property: created_by
+        direction: DESC
+      - property: file.ctime
+        direction: DESC
+      - property: file.backlinks
+        direction: ASC
+    columnSize:
+      formula.titled: 570
+      file.mtime: 180
+      file.backlinks: 1231
+  - type: cards
+    name: Cards
+    order:
+      - formula.titled

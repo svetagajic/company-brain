@@ -1,0 +1,33 @@
+filters:
+  and:
+    - file.inFolder("work")
+    - type == "work-item.area"
+    - file.ext == "md"
+formulas:
+  titled: file.asLink(title)
+  flow_open: file.backlinks.filter(value.asFile().properties.area.toString().contains(file.basename) && ["todo", "doing", "blocked"].contains(value.asFile().properties.status) && value.asFile().properties.type != "work-item.feature").length
+  features_n: file.backlinks.filter(value.asFile().properties.type == "work-item.feature" && value.asFile().properties.area.toString().contains(file.basename)).length
+properties:
+  formula.titled:
+    displayName: Area
+  owner:
+    displayName: Owner
+  formula.flow_open:
+    displayName: Open work
+  formula.features_n:
+    displayName: Features
+  created:
+    displayName: Created
+views:
+  - type: table
+    name: Areas
+    order:
+      - formula.titled
+      - owner
+      - formula.features_n
+      - formula.flow_open
+    sort:
+      - property: formula.titled
+        direction: ASC
+    columnSize:
+      formula.titled: 520

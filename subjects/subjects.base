@@ -1,0 +1,68 @@
+filters:
+  and:
+    - type.startsWith("subject")
+formulas:
+  titled: file.asLink(file.name)
+properties:
+  formula.titled:
+    displayName: Name
+  file.mtime:
+    displayName: Updated
+  file.backlinks:
+    displayName: Linked from
+views:
+  - type: table
+    name: All
+    order:
+      - formula.titled
+      - file.backlinks
+      - file.mtime
+    sort:
+      - property: file.backlinks
+        direction: DESC
+    columnSize:
+      formula.titled: 260
+      file.backlinks: 261
+  - type: table
+    name: People
+    filters:
+      and:
+        - type == "subject.person"
+    order:
+      - formula.titled
+      - github_email
+      - file.backlinks
+    sort:
+      - property: formula.titled
+        direction: ASC
+    columnSize:
+      formula.titled: 220
+      github_email: 260
+  - type: table
+    name: Partners
+    filters:
+      and:
+        - type == "subject.partner"
+    order:
+      - formula.titled
+      - file.backlinks
+      - file.mtime
+    sort:
+      - property: formula.titled
+        direction: ASC
+    columnSize:
+      formula.titled: 220
+  - type: table
+    name: Merchants
+    filters:
+      and:
+        - type == "subject.merchant"
+    order:
+      - formula.titled
+      - file.backlinks
+      - file.mtime
+    sort:
+      - property: formula.titled
+        direction: ASC
+    columnSize:
+      formula.titled: 220

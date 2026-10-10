@@ -1,0 +1,52 @@
+filters:
+  and:
+    - file.inFolder("work")
+    - type == "work-item.feature"
+formulas:
+  titled: file.asLink(title)
+  area_name: if(area, area.asFile().properties.title, "— no area")
+  open_n: file.backlinks.filter(value.asFile().properties.feature.toString().contains(file.basename) && ["todo", "doing", "blocked"].contains(value.asFile().properties.status)).length
+  closed_n: file.backlinks.filter(value.asFile().properties.feature.toString().contains(file.basename) && ["done", "abandoned"].contains(value.asFile().properties.status)).length
+  progress: formula.closed_n + " / " + (formula.open_n + formula.closed_n)
+  phase: if(status == "doing", "① Doing — active now", if(status == "todo", if(cycle, "② Planned — starts " + starts, "③ Not started"), if(status == "done", "④ Done", if(status == "blocked", "⑤ Blocked", "⑥ Abandoned"))))
+properties:
+  formula.titled:
+    displayName: Feature
+  formula.area_name:
+    displayName: Area
+  formula.open_n:
+    displayName: Open tasks
+  formula.progress:
+    displayName: Closed / all
+  formula.phase:
+    displayName: Phase
+  assignee:
+    displayName: Owner
+  appetite:
+    displayName: Appetite
+  ends:
+    displayName: Ends
+  cycle:
+    displayName: Period
+views:
+  - type: table
+    name: Features
+    groupBy:
+      property: formula.phase
+      direction: ASC
+    order:
+      - assignee
+      - formula.titled
+      - cycle
+      - appetite
+      - ends
+      - formula.open_n
+      - formula.progress
+      - formula.area_name
+    sort:
+      - property: ends
+        direction: ASC
+      - property: formula.titled
+        direction: ASC
+    columnSize:
+      formula.titled: 495

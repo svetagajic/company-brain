@@ -1,0 +1,29 @@
+filters:
+  and:
+    - type == "document.spec"
+    - file.ext == "md"
+formulas:
+  titled: file.asLink(title)
+properties:
+  formula.titled:
+    displayName: Title
+  created_by:
+    displayName: Author
+  type:
+    displayName: Type
+  file.mtime:
+    displayName: Updated
+views:
+  - type: table
+    name: All
+    order:
+      - formula.titled
+      - created_by
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+      - property: created_by
+        direction: ASC
+    columnSize:
+      formula.titled: 480

@@ -1,0 +1,44 @@
+filters:
+  and:
+    - file.inFolder("work")
+    - type.startsWith("work-item")
+    - type != "work-item.feature"
+    - type != "work-item.area"
+    - status == "doing"
+formulas:
+  titled: file.asLink(title)
+  area_name: if(area, area.asFile().properties.title, "— no area")
+  part_of: if(feature, feature.asFile().properties.title, "— flow")
+  kind: if(type == "work-item.ticket", "ticket", "task")
+  prio: if(priority == 1, "🔴 P1", if(priority == 2, "🟡 P2", if(priority == 3, "🟢 P3", "")))
+properties:
+  formula.titled:
+    displayName: Doing now
+  formula.part_of:
+    displayName: Feature
+  formula.kind:
+    displayName: Kind
+  priority:
+    displayName: Prio
+  formula.area_name:
+    displayName: Area
+  assignee:
+    displayName: Person
+views:
+  - type: table
+    name: In progress
+    groupBy:
+      property: assignee
+      direction: ASC
+    order:
+      - formula.titled
+      - formula.part_of
+      - priority
+      - formula.kind
+      - formula.area_name
+    sort:
+      - property: priority
+        direction: ASC
+    columnSize:
+      formula.titled: 380
+      formula.part_of: 280

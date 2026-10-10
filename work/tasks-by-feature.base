@@ -1,0 +1,55 @@
+filters:
+  and:
+    - file.inFolder("work")
+    - type.startsWith("work-item")
+    - type != "work-item.feature"
+    - type != "work-item.area"
+    - status != "done"
+    - status != "abandoned"
+formulas:
+  titled: file.asLink(title)
+  f_status: if(feature, feature.asFile().properties.status, "")
+  f_period: if(feature, if(feature.asFile().properties.cycle, true, false), false)
+  f_owner: if(feature, feature.asFile().properties.assignee.toString().replace("[[", "").replace("]]", ""), "")
+  f_rank: if(formula.f_status == "doing", "①", if(formula.f_status == "todo", if(formula.f_period, "②", "③"), "④"))
+  f_state: if(formula.f_status == "doing", if(formula.f_period, "doing · ends " + feature.asFile().properties.ends, "doing"), if(formula.f_period, "planned · starts " + feature.asFile().properties.starts, if(formula.f_status == "todo", "not started", formula.f_status)))
+  group: if(feature, formula.f_rank + " " + feature.asFile().properties.title + " · " + formula.f_owner + " · " + formula.f_state, "")
+  kind: if(type == "work-item.ticket", "ticket", "task")
+  state: if(status == "blocked", "⛔ blocked", status)
+  prio: if(priority == 1, "🔴 P1", if(priority == 2, "🟡 P2", if(priority == 3, "🟢 P3", "")))
+  row_rank: if(status == "doing", 1, if(status == "blocked", 2, 3))
+properties:
+  formula.titled:
+    displayName: Task
+  formula.group:
+    displayName: " "
+  formula.kind:
+    displayName: Kind
+  status:
+    displayName: Status
+  priority:
+    displayName: Prio
+  assignee:
+    displayName: Owner
+views:
+  - type: table
+    name: Tasks by feature
+    filters:
+      and:
+        - formula.group != ""
+    groupBy:
+      property: formula.group
+      direction: ASC
+    order:
+      - formula.titled
+      - formula.kind
+      - status
+      - assignee
+      - priority
+    sort:
+      - property: formula.row_rank
+        direction: ASC
+      - property: priority
+        direction: ASC
+    columnSize:
+      formula.titled: 481

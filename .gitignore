@@ -1,0 +1,24 @@
+.DS_Store
+.trash/
+.obsidian/workspace*.json
+.obsidian/cache
+.obsidian/graph.json
+
+# Local Claude Code settings — machine-specific, may hold secrets
+.claude/settings.local.json
+.claude/worktrees/
+
+# Personal instructions for Claude — each person's own, never pushed
+CLAUDE.local.md
+
+# Personal board views — a private filter over shared pages, not shared state
+my-board-*.base
+
+# macOS Finder duplicates ("<name> 2.<ext>", "<name> 2", etc. up to 9)
+* [0-9].*
+* [0-9]
+
+# Obsidian strays — empty daily notes and "Untitled" files that a local Obsidian creates.
+# Root only for the dated ones: system/ and documents/ keep their real YYYY-MM-DD-*.md pages.
+/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].md
+Untitled*

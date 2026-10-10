@@ -1,0 +1,59 @@
+filters:
+  and:
+    - type == "sales.contact"
+    - or:
+        - state == "ready"
+        - state == "active"
+formulas:
+  titled: file.asLink(title)
+properties:
+  formula.titled:
+    displayName: Contact
+views:
+  - type: table
+    name: Due now
+    filters:
+      and:
+        - next_date <= today()
+    groupBy:
+      property: next_date
+      direction: ASC
+    order:
+      - formula.titled
+      - account
+      - rank
+      - next_step
+      - step
+      - last_touch
+    columnSize:
+      formula.titled: 220
+      next_step: 320
+  - type: table
+    name: Next 7 days
+    filters:
+      and:
+        - next_date <= today() + "7d"
+    groupBy:
+      property: next_date
+      direction: ASC
+    order:
+      - formula.titled
+      - account
+      - rank
+      - next_step
+    columnSize:
+      formula.titled: 220
+      next_step: 320
+  - type: table
+    name: All enrolled
+    order:
+      - formula.titled
+      - account
+      - rank
+      - state
+      - step
+      - next_step
+      - next_date
+    sort:
+      - property: next_date
+        direction: ASC
