@@ -1,21 +1,21 @@
 ---
 title: "Globex"
 type: sales.account
-stage: in-contact
+stage: deal-open
 owner: "[[Jane Doe]]"
 country: "Germany"
-drive:
+drive: https://drive.google.com/drive/folders/<folder-id>
 revisit:
-next_step: "Maria Garcia · E2"
-next_date: 2026-01-20
-created: 2026-01-09
-created_by: "[[Jane Doe]]"
+next_step: "Demo with the CFO's team"
+next_date: 2026-12-04
+created: 2026-10-24
+created_by: "[[Tom Okafor]]"
 ---
 # Globex
 
 ## Account plan
-**Why them:** a fictional prospect, here to show how the pipeline works.
-**Approach:** start with the champion, [[maria-garcia]].
+**Why them:** a distributor with about 200 business customers who get a hand-built monthly spreadsheet — the [[ideal-customer-profile]] exactly.
+**Approach:** [[maria-garcia]] is the champion; the CFO's team signs. Lead with partner dashboards, then invoicing by usage.
 
 ## Contacts
 ```base
@@ -50,7 +50,10 @@ views:
 ```
 
 ## Timeline
-- 2026-01-12 · first touch to [[maria-garcia]]
+- 2026-12-04 · demo booked, CFO's team invited
+- 2026-11-18 · discovery call — [[2026-11-18-globex-discovery-call]]; stage → deal-open
+- 2026-11-12 · [[maria-garcia]] replied to E2 and asked for a call; sequence stopped for everyone
+- 2026-10-27 · first touch to [[maria-garcia]]
 
 ## Meetings
 ```base

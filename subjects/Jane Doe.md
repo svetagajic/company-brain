@@ -5,7 +5,7 @@ email: jane@acme.example
 ---
 # Jane Doe
 
-Role: founder — owns the brain and approves system changes.
+Role: CEO and co-founder — owns the brain, strategy and sales, and approves system changes.
 
 ## My work
 ```base

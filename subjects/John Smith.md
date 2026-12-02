@@ -5,7 +5,7 @@ email: john@acme.example
 ---
 # John Smith
 
-Role: engineer.
+Role: CTO and co-founder — owns Product & Engineering.
 
 ## My work
 ```base

@@ -1,21 +1,21 @@
 ---
 title: "Initech"
 type: sales.account
-stage: in-contact
+stage: bad-timing
 owner: "[[Jane Doe]]"
 country: "Netherlands"
 drive:
-revisit:
-next_step: "Lee Chen · E2"
-next_date: 2026-01-20
-created: 2026-01-09
-created_by: "[[Jane Doe]]"
+revisit: 2027-02-01
+next_step:
+next_date:
+created: 2026-10-24
+created_by: "[[Tom Okafor]]"
 ---
 # Initech
 
 ## Account plan
-**Why them:** a fictional prospect, here to show how the pipeline works.
-**Approach:** start with the champion, [[lee-chen]].
+**Why them:** a marketplace with 300 sellers and a reporting page nobody maintains.
+**Approach:** [[lee-chen]] is the champion. Come back with the usage-billing story once it ships.
 
 ## Contacts
 ```base
@@ -50,7 +50,8 @@ views:
 ```
 
 ## Timeline
-- 2026-01-12 · first touch to [[lee-chen]]
+- 2026-11-21 · [[lee-chen]]: not before their new budget in February — stage → bad-timing
+- 2026-10-27 · first touch to [[lee-chen]]
 
 ## Meetings
 ```base

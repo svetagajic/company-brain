@@ -3,17 +3,18 @@ title: "Launch self-serve onboarding"
 type: work-item.feature
 area: "[[product-engineering]]"
 tags: [onboarding]
-status: todo
+status: doing
 assignee: "[[John Smith]]"
-created: 2026-01-05
-created_by: "[[Jane Doe]]"
+created: 2026-10-20
+created_by: "[[John Smith]]"
 ---
 # Launch self-serve onboarding
 
 **Serves:** new customers go live without our help. **Why:** every new customer today needs a call
-with us to get started. **Done when:** a new customer signs up and sees their first results with no
-human involved. **In / Out:** sign-up, setup checklist, first-run screen / billing changes.
-**Sketch:** the owner writes it. **Risks:** single sign-on. **Depends on:** nothing.
+with us to get started, which caps how many partners' customers we can take on. **Done when:** a
+new customer signs up and sees their first results with no human involved. **In / Out:** sign-up,
+setup checklist, single sign-on, first-run screen / billing changes ([[usage-based-invoicing]]).
+**Risks:** single sign-on depends on partners' identity providers. **Depends on:** nothing.
 
 The how-to for customers: [[onboarding]].
 
@@ -74,4 +75,6 @@ views:
 ```
 
 ## Work log
-- 2026-01-05 — Created; starts once the sign-up flow is agreed.
+- 2026-11-02 — Started; [[Priya Patel]] takes the screens, [[Marcus Webb]] single sign-on.
+- 2026-11-24 — Guided tour dropped: the checklist covers it ([[add-guided-product-tour]]).
+- 2026-11-26 — Sign-up flow shipped behind a flag; [[northwind]] testing it.
