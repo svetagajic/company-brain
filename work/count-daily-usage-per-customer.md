@@ -10,7 +10,7 @@ assignee: "[[Marcus Webb]]"
 created: 2026-10-28
 created_by: "[[Marcus Webb]]"
 branch: task/count-daily-usage-per-customer
-pr: https://github.com/acme-example/app/pull/398
+pr: https://github.com/<org>/<repo>/pull/398
 closed: 2026-11-20
 ---
 # Count daily usage per customer

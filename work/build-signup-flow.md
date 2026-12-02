@@ -10,7 +10,7 @@ assignee: "[[Priya Patel]]"
 created: 2026-10-22
 created_by: "[[John Smith]]"
 branch: task/build-signup-flow
-pr: https://github.com/acme-example/app/pull/412
+pr: https://github.com/<org>/<repo>/pull/412
 closed: 2026-11-26
 ---
 # Build the sign-up flow
